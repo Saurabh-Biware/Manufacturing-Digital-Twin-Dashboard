@@ -2,6 +2,8 @@
 
 A modern, interactive 3D manufacturing monitoring system with real-time sensor data visualization.
 
+🚀 **Live Demo**: [https://digitwin-dashboard.netlify.app/](https://digitwin-dashboard.netlify.app/)
+
 ## Features
 
 - **9 Equipment Types**: CNC machines, robotic arms, assembly stations, quality check, packaging, conveyors, shipping dock
