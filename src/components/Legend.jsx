@@ -1,4 +1,8 @@
+import { useState } from 'react';
+
 const Legend = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  
   const statuses = [
     { name: 'Normal', color: '#10b981', icon: '🟢', desc: 'Operating normally' },
     { name: 'Warning', color: '#f59e0b', icon: '🟡', desc: 'Elevated readings' },
@@ -16,7 +20,16 @@ const Legend = () => {
   ];
   
   return (
-    <div className="absolute top-24 right-4 bg-gray-900 bg-opacity-95 p-4 rounded-lg shadow-xl border border-gray-700 z-10 max-w-xs">
+    <div className="absolute top-24 right-4 z-10">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="bg-gray-900 bg-opacity-95 px-3 py-2 rounded-lg shadow-xl border border-gray-700 text-white text-sm font-semibold hover:bg-gray-800 transition-colors mb-2 w-full"
+      >
+        📊 Status Legend {isOpen ? '▼' : '▶'}
+      </button>
+      
+      {isOpen && (
+        <div className="bg-gray-900 bg-opacity-95 p-4 rounded-lg shadow-xl border border-gray-700 max-w-xs">
       <h3 className="text-white text-sm font-semibold mb-3">📊 Status Legend</h3>
       <div className="flex flex-col gap-2 mb-4">
         {statuses.map(({ name, color, icon, desc }) => (
@@ -49,7 +62,9 @@ const Legend = () => {
           <div>🚛 2 Delivery Trucks</div>
           <div>⏱️ 100 Time Frames</div>
         </div>
+        </div>
       </div>
+      )}
     </div>
   );
 };
